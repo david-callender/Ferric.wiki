@@ -1,4 +1,4 @@
-# Lexer
+## Overview
 
 The job of the lexer is to take a stream of bytes and figure out which bytes should be grouped together into a larger unit called a Token. For example, the bytes `b'f'`, `b'o'`, and `b'r'` make up the `for` keyword, and should be grouped together. There are 3 types of tokens: one byte tokens, multi-byte tokens, and literal tokens.
 
@@ -40,3 +40,12 @@ This list should be kept up to date with `src/lexer.rs`
 ### Literal Tokens
 
 These tokens are defined using a regex. `StringLit` must be any non-newline characters surrounded by double quotes. `NumLit` must be 1 or more digits optionally followed by a dot and 1 or more digits. `Ident` must be an alphabetic character or `_` followed by 0 or more alphanumeric characters or `_`.
+
+## Edge Cases
+
+* `""` is a valid string literal and should not panic.
+* Number literals cannot start or end with a period, so `1.` and `.1` are not valid number literals and should panic with an appropriate error message.
+* Identifiers cannot be any of the reserved keywords.
+* Identifiers cannot start with a number to avoid confusing them for number literals. The input bytes `"4hello"` should be parsed as `[Token::NumLit(4.0), Token::Ident("hello".to_string())]`.
+
+
