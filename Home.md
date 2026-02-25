@@ -13,7 +13,7 @@ flowchart TD
 
   in-->|Text|lexer
 
-  subgraph Parts Of Our Program
+  subgraph Ferric
     lexer-->|Tokens|parser
     parser-->|Abstract Syntax Tree|interpreter
   end
