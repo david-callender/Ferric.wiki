@@ -44,6 +44,14 @@ fn parse_mul() {
 
 Notice that at each step, the left and right sides of the operation can only parse nodes of higher precedence (they need to be executed first). So, when we have finished parsing the left side, we have parsed everything to the left of the operator that can be executed before the operator. Then, if the operator is present, we continue to parse everything on the right side that must be executed before the operator. This ensures that the tree is generated in the correct order.
 
+## Parse Order
+
+This is the order that expressions are parsed. Each function should only call the next function in the list, or `parse()` to start a new recursion. This should be kept up to date with `src/parser.rs`
+1. `parse()` - The top level parsing function. Parses a full expression.
+2. `parse_add()` - Parses addition expressions and everything lower.
+3. `parse_multiplication()` - Parses multiplication expressions and everything lower.
+4. `parse_basic()` - Parses things that have the highest precedence, such as parentheses and literals.
+
 ## List of Expressions
 
 This list should be kept up to date with `src/parser.rs`
